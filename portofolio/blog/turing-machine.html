@@ -17,39 +17,55 @@
   <h1>Turing Machine</h1>
   <p class="meta"><time datetime="2026-12-04">4 Desember 2026</time>, Shalomi A. E. Peter</p>
 
-  <h2>What is it? How is it an important concept in IT?</h2>
-  <p>Turing machine is an simple abstract computation device that was designed to investigate the extent and limits of what can be computed. It is not a machine in the physical sense; it is an idealized mathematical model that distills the logical structure of any computing device. Britannica likewise describes it as a hypothetical device rather than something actually built.</p>
-  <p>It is important in the advancement of computer science for several reasons:</p>
+  <h2>What is a Turing machine, and why is it an important concept in IT?</h2>
+  <p>A Turing machine is a simple abstract computing device, designed to investigate the extent and limits of what can be computed. It is not a physical machine but an idealized mathematical model that distills the logical structure of any computing device. Alan Turing introduced it in 1936–1937 to prove that no general effective method exists for the Entscheidungsproblem, the decision problem in logic. The name “Turing machine” was first used by Alonzo Church in his 1937 review.</p>
+  <p>The concept matters in IT for three reasons:</p>
   <ul>
-        <li>Turing Machine became part of the foundation of the theory of computation, which is a branch of computer science that studies the capabilities and limitations of computers. Thus, we know the anser to "what is an efficient computation"</li>
-        <li>A system is called Turing-complete if it can simulate universal Turing machine. Based on Church-Turing Thesis, the system can count any countable functions (languages included: C, C++, Java, Python)</li>
-        <li>From the halting problem comes the Rice theorem. </li>
- 
-    </ul>
+    <li><strong>A foundation of computer science theory.</strong> The Turing machine is the standard reference for questions like “what is an algorithm” and “what is efficient computation,” and it is the model used in complexity theory, including the P vs NP question.</li>
+    <li><strong>A yardstick for programming languages.</strong> A system that can simulate a universal Turing machine is called Turing-complete. C, C++, Java, and Python are all in this group, so they are equally powerful in terms of what they can compute.</li>
+    <li><strong>Limits that affect software.</strong> The halting problem and Rice’s theorem show that no program analysis can be perfect for all programs. That is why no bug finder or antivirus can be flawless, although useful tools can still be built.</li>
+  </ul>
+  <p>Note that the Turing machine has had little influence on the syntax of programming languages, and it assumes an unlimited tape and unlimited time, whereas real computers are finite. Its value is mainly as a tool for thinking about what can and cannot be computed.</p>
 
-  <h2>How it works?</h2>
+  <h2>How does a Turing machine work?</h2>
+  <p>The machine has a finite number of states and a tape divided into squares, each holding one symbol. At any moment it scans one square, and its behavior is completely determined by its current state and the symbol being scanned. The tape is assumed to be infinite, which is equivalent to unlimited memory, and no limit is placed on running time.</p>
+  <p>At each step, the machine does three things:</p>
+  <ol>
+    <li>It writes a symbol on the scanned square.</li>
+    <li>It moves one square left or right, or stays in place.</li>
+    <li>It switches to its next state.</li>
+  </ol>
+  <p>The set of transition rules acts as the machine’s “program.” One example rule: in state 1, if the machine reads a 0, it writes 1, moves left, and enters state 3. With rules like this, one simple machine writes the sequence 0101… forever from a blank tape, and another adds two numbers written in unary notation.</p>
+  <p>There is also a universal Turing machine, which can compute whatever any other Turing machine computes by treating program and data alike on a single tape. Its layout resembles that of modern digital computers: an input/output device, memory, and a CPU.</p>
 
-  <h2>Decidable vs Recognizable (Recursive Numerable)</h2>
-
-  <h2>About Turing Test</h2>
-  
-  <!-- Contoh tabel (misalnya fungsi transisi). Hapus tanda komentar kalau perlu:
+  <h2>What is the difference between decidable and recognizable (recursively enumerable)?</h2>
+  <p>A yes/no problem is modeled as a language L, the set of inputs whose answer is “yes.” Decidable and recognizable differ in what the Turing machine guarantees for inputs outside L.</p>
   <table>
-    <thead><tr><th>State</th><th>Simbol dibaca</th><th>Simbol ditulis</th><th>Geser</th><th>State berikutnya</th></tr></thead>
+    <thead>
+      <tr><th>Aspect</th><th>Decidable (recursive)</th><th>Recognizable (recursively enumerable)</th></tr>
+    </thead>
     <tbody>
-      <tr><td>q0</td><td>0</td><td>1</td><td>R</td><td>q1</td></tr>
+      <tr><td>Input is in L</td><td>The machine accepts</td><td>The machine accepts</td></tr>
+      <tr><td>Input is not in L</td><td>The machine rejects</td><td>The machine rejects or runs forever</td></tr>
+      <tr><td>Always halts?</td><td>Yes</td><td>Not necessarily</td></tr>
+      <tr><td>Guaranteed answer</td><td>Yes or no</td><td>Only “yes”</td></tr>
+      <tr><td>Example</td><td>Strings of the form 0<sup>n</sup>1<sup>n</sup></td><td>The halting problem</td></tr>
     </tbody>
   </table>
-  -->
+  <p>Every decidable language is recognizable, but not the other way around. A language is decidable if and only if both it and its complement are recognizable. Decidable languages are closed under complement; recognizable languages are not.</p>
+  <p>The term “recursively enumerable” is used because a recognizable language is equivalent to one whose members a machine (an enumerator) can print out one by one, while “recursive” is used for decidable. In the halting problem, we can simulate the program, and if it halts we know the answer is “yes.” If it loops forever, we can never be sure the answer is “no.” Some languages are not even recognizable.</p>
 
-  <!-- Contoh kode:
-  <pre><code>def contoh():
-    pass</code></pre>
-  -->
-
-  <!-- Contoh kutipan:
-  <blockquote>Kutipan di sini.</blockquote>
-  -->
+  <h2>What is the Turing test?</h2>
+  <p>The Turing test was proposed by Alan Turing in 1950, in the paper “Computing Machinery and Intelligence” in the journal <em>Mind</em>, to judge whether a computer can “think.” Turing sidestepped the hard problem of defining “thinking” and replaced it with a more measurable question: can a machine play the “imitation game” well?</p>
+  <p>It works like this:</p>
+  <ol>
+    <li>A human interrogator sits in a separate room and communicates by text.</li>
+    <li>The interrogator talks with two hidden parties, one human and one machine.</li>
+    <li>The interrogator guesses which is the machine. If the machine is often mistaken for the human, it is said to pass.</li>
+  </ol>
+  <p>Turing expected that around the year 2000 computers would hold an average interrogator to no more than a 70% chance of a correct identification after five minutes of questioning. For Turing, passing the test is a sufficient, not a necessary, condition for thinking, so an intelligent machine might still fail it.</p>
+  <p>The test has been criticized, notably through the “Chinese Room” argument (John Searle, 1981), which says a system can seem to understand without truly thinking because it only follows rules. A 2025 UC San Diego study found that GPT-4.5, given a human persona, was judged to be the human 73% of the time, while without the persona the rate was much lower. The test now measures humanlikeness more than intelligence.</p>
+  <p>The Turing test is not the same as the Turing machine. The Turing machine (1936) is a model of computation about what can be computed, while the Turing test (1950) is a test of machine intelligence. Both are Turing’s ideas, but they cover different topics.</p>
 
 
   <h3>Watch an explanation video about this in Indonesian Language</h3>
