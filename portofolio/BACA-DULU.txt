@@ -1,5 +1,0 @@
-Cara pakai
-1. Ekstrak zip, lalu klik dua kali index.html untuk membuka di browser.
-2. Cari komentar "GANTI" di index.html: nama, email, GitHub, LinkedIn, dan deskripsi FindIT.
-3. Judul tab (<title>) dan nama di footer juga perlu diganti.
-4. Untuk online gratis: unggah folder ini ke Netlify Drop, GitHub Pages, atau Cloudflare Pages.
