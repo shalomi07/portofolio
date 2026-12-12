@@ -116,7 +116,7 @@
   <h2><span class="no">2</span>Ekspresi reguler dan pencarian teks</h2>
   <p>Saat kamu mengetik pola di editor teks atau memakai <code>grep</code>, ekspresi reguler diubah menjadi NFA (misalnya lewat konstruksi Thompson), lalu NFA itu disimulasikan terhadap teks. Teks dibaca maju tanpa perlu mundur.<sup><a href="#r4">[4]</a></sup></p>
   <p>Mengapa tidak langsung memakai DFA yang lebih sederhana? Karena DFA dari satu ekspresi reguler bisa memiliki jumlah state yang membengkak secara eksponensial, sehingga simulasi NFA dipilih sebagai jalan tengah.<sup><a href="#r4">[4]</a></sup></p>
-  <p class="callout">Batas ekspresi reguler: ia tidak bisa mengenali struktur bersarang seperti tanda kurung seimbang. Untuk itu dibutuhkan pushdown automata, mesin yang punya tumpukan.<sup><a href="#r8">[8]</a></sup></p>
+  <p class="callout">Batas ekspresi reguler: Tidak bisa mengenali struktur bersarang seperti tanda kurung seimbang, maka dibutuhkan pushdown automata, mesin yang punya tumpukan.<sup><a href="#r8">[8]</a></sup></p>
 
   <h2><span class="no">3</span>Keamanan jaringan</h2>
   <p>Sistem pendeteksi intrusi memeriksa isi paket data dan mencocokkannya dengan signature serangan, teknik yang disebut deep packet inspection. Snort, salah satu sistem yang paling dikenal, menulis sekitar separuh aturannya dalam bentuk ekspresi reguler.<sup><a href="#r5">[5]</a></sup></p>
@@ -176,7 +176,7 @@
   <p>Teori ini juga muncul dalam pemrosesan bahasa deskripsi perangkat keras untuk desain sirkuit digital dan dalam pencocokan pola pada urutan genom di bioinformatika.<sup><a href="#r1">[1]</a></sup> Automata seluler seperti Game of Life menunjukkan bagaimana aturan yang sangat sederhana dapat menghasilkan pola yang rumit.<sup><a href="#r11">[11]</a></sup></p>
 
   <h2>Penutup</h2>
-  <p class="callout">Benang merahnya sama: bahasa formal menggambarkan pola yang boleh muncul, dan automata adalah mesin yang memeriksa atau menghasilkannya. Semakin kuat bahasanya, semakin kuat pula mesin yang dibutuhkan, dan semakin mahal biayanya.</p>
+  <p class="callout">Bahasa formal menggambarkan pola yang boleh muncul, dan automata adalah mesin yang memeriksa atau menghasilkannya. Semakin kuat bahasanya, semakin kuat pula mesin yang dibutuhkan, dan semakin mahal biayanya.</p>
 
   <h2>Referensi</h2>
   <ol class="refs">
