@@ -4,63 +4,179 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pemanfaatan Teori Bahasa Formal dan Automata – Shalomi A. E. Peter</title>
-<meta name="description" content="Dari compiler sampai keamanan jaringan: bagaimana teori bahasa formal dan automata dipakai dalam praktik.">
+<meta name="description" content="Dari compiler sampai keamanan jaringan: bagaimana teori bahasa formal dan automata dipakai dalam praktik, lengkap dengan ilustrasi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <style>
+  .post{max-width:44rem}
   .post sup{font-size:.7em;line-height:0}
   .post sup a{text-decoration:none}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 36px}
+  .tags span{font:500 .9rem var(--head);padding:4px 14px;border-radius:999px;background:var(--mark);color:#16202A}
+  .post h2 .no{display:inline-grid;place-items:center;width:1.7em;height:1.7em;margin-right:.55em;border-radius:50%;background:var(--mark);color:#16202A;font-size:.8em;vertical-align:.08em}
+  .callout{border-left:6px solid var(--mark);background:var(--row);padding:14px 18px;border-radius:0 8px 8px 0;margin:22px 0}
+  figure.fig{margin:28px 0}
+  .wrap{overflow-x:auto;background:var(--row);border-radius:10px;padding:14px}
+  figure.fig svg{display:block;width:100%;min-width:520px;height:auto}
+  figcaption{font-size:.95rem;color:var(--muted);margin-top:10px}
+  .fig text{font-family:var(--head);font-size:15px;font-weight:500;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+  .fig .l{text-anchor:start}
+  .fig .sm{font-size:12.5px;fill:var(--muted)}
+  .fig .inv{fill:var(--paper)}
+  .fig .dk{fill:#16202A}
+  .fig .wh{fill:#fff}
+  .fig .rt{fill:#D6453D}
+  .fig .bx{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+  .fig .ac{fill:var(--accent)}
+  .fig .mk{fill:var(--mark);stroke:#16202A;stroke-width:1.5}
+  .fig .bad{fill:#D6453D}
+  .fig .ln{stroke:var(--ink);stroke-width:1.6;fill:none;marker-end:url(#ar)}
+  .fig .rd{stroke:#D6453D;stroke-width:2.6;fill:none;marker-end:url(#arr)}
   .refs{padding-left:1.4em;font-size:.98rem;color:var(--muted)}
   .refs li{margin-bottom:8px;word-break:break-word}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D6453D"/></marker>
+</defs></svg>
+
 <article class="post">
   <a class="back" href="../index.html#blog">Kembali ke blog</a>
 
   <h1>Pemanfaatan Teori Bahasa Formal dan Automata</h1>
   <p class="meta"><time datetime="2026-12-11">11 Desember 2026</time>, Shalomi A. E. Peter</p>
+  <p class="tags"><span>Compiler</span><span>Regex</span><span>Keamanan jaringan</span><span>Model checking</span><span>NLP</span></p>
 
   <p>Teori bahasa formal dan automata sering terasa seperti materi ujian yang penuh diagram lingkaran dan panah. Padahal di baliknya ada alat yang dipakai setiap hari: compiler, pencarian teks, sistem keamanan jaringan, sampai alat pembuktian bahwa sebuah rancangan chip tidak punya bug. Tulisan ini merangkum pemanfaatannya, dengan referensi di bagian akhir.</p>
 
   <h2>Peta singkat</h2>
-  <p>Setiap kelas bahasa punya model mesin yang mengenalinya, dan dari situ muncul pemanfaatan yang berbeda.<sup><a href="#r1">[1]</a><a href="#r2">[2]</a></sup></p>
-  <table>
-    <thead><tr><th>Kelas bahasa</th><th>Model mesin</th><th>Pemanfaatan</th></tr></thead>
-    <tbody>
-      <tr><td>Reguler</td><td>Finite automata (DFA/NFA)</td><td>Lexer, regex, grep, penyaring paket jaringan</td></tr>
-      <tr><td>Bebas konteks</td><td>Pushdown automata</td><td>Parser bahasa pemrograman, validasi XML dan JSON</td></tr>
-      <tr><td>Rekursif enumerable</td><td>Mesin Turing</td><td>Model dasar untuk menentukan apa yang bisa dan tidak bisa dihitung komputer</td></tr>
-    </tbody>
-  </table>
+  <p>Setiap kelas bahasa punya model mesin yang mengenalinya, dan dari situ muncul pemanfaatan yang berbeda. Kelas yang lebih kecil berada di dalam kelas yang lebih besar.<sup><a href="#r1">[1]</a><a href="#r2">[2]</a></sup></p>
+  <figure class="fig">
+    <div class="wrap"><svg viewBox="0 0 640 330" role="img" aria-label="Tiga elips bersarang: bahasa reguler di dalam bahasa bebas konteks di dalam bahasa rekursif enumerable">
+      <ellipse class="bx" cx="320" cy="165" rx="305" ry="155"/>
+      <ellipse cx="320" cy="190" rx="215" ry="112" style="fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:1.5"/>
+      <ellipse class="mk" cx="320" cy="212" rx="125" ry="62"/>
+      <text x="320" y="36">Rekursif enumerable</text>
+      <text class="sm" x="320" y="58">mesin Turing: batas apa yang bisa dihitung</text>
+      <text x="320" y="106">Bebas konteks</text>
+      <text class="sm" x="320" y="127">pushdown automata: parser, XML, JSON</text>
+      <text class="dk" x="320" y="192">Reguler</text>
+      <text class="sm dk" x="320" y="214">finite automata</text>
+      <text class="sm dk" x="320" y="234">lexer, regex, grep</text>
+    </svg></div>
+    <figcaption>Hierarki bahasa dan mesin yang mengenalinya.</figcaption>
+  </figure>
 
-  <h2>1. Compiler dan interpreter</h2>
+  <h2><span class="no">1</span>Compiler dan interpreter</h2>
   <p>Tahap pertama compiler, analisis leksikal, memecah kode sumber menjadi token (kata kunci, nama variabel, angka, tanda baca). Pola tiap token ditulis sebagai ekspresi reguler, lalu dikompilasi menjadi finite automata supaya pemindaian berjalan cepat.<sup><a href="#r1">[1]</a><a href="#r2">[2]</a></sup> Tahap berikutnya, analisis sintaks, memakai tata bahasa bebas konteks yang modelnya adalah pushdown automata, dasar bagi algoritma parsing LL dan LR.<sup><a href="#r1">[1]</a></sup> Teori parsing bahkan dianggap salah satu penerapan terpenting dari teori bahasa formal dan automata.<sup><a href="#r3">[3]</a></sup></p>
+  <figure class="fig">
+    <div class="wrap"><svg viewBox="0 0 640 200" role="img" aria-label="Alur compiler: kode sumber ke lexer, aliran token, parser, lalu pohon sintaks">
+      <rect class="bx" x="10" y="30" width="100" height="60" rx="8"/>
+      <text x="60" y="52">Kode sumber</text><text class="sm" x="60" y="73">x = 3 + 4</text>
+      <path class="ln" d="M112 60H148"/>
+      <rect class="ac" x="150" y="30" width="110" height="60" rx="8"/>
+      <text class="inv" x="205" y="52">Lexer</text><text class="sm inv" x="205" y="73">finite automata</text>
+      <path class="ln" d="M262 60H348"/>
+      <rect class="ac" x="350" y="30" width="110" height="60" rx="8"/>
+      <text class="inv" x="405" y="52">Parser</text><text class="sm inv" x="405" y="73">pushdown automata</text>
+      <path class="ln" d="M462 60H518"/>
+      <rect class="bx" x="520" y="30" width="110" height="60" rx="8"/>
+      <text x="575" y="52">Pohon sintaks</text><text class="sm" x="575" y="73">struktur program</text>
+      <rect class="mk" x="195" y="125" width="46" height="28" rx="14"/><text class="dk" x="218" y="139">ID</text>
+      <rect class="mk" x="249" y="125" width="46" height="28" rx="14"/><text class="dk" x="272" y="139">=</text>
+      <rect class="mk" x="303" y="125" width="46" height="28" rx="14"/><text class="dk" x="326" y="139">NUM</text>
+      <rect class="mk" x="357" y="125" width="46" height="28" rx="14"/><text class="dk" x="380" y="139">+</text>
+      <rect class="mk" x="411" y="125" width="46" height="28" rx="14"/><text class="dk" x="434" y="139">NUM</text>
+      <text class="sm" x="326" y="178">aliran token dari lexer ke parser</text>
+    </svg></div>
+    <figcaption>Dua tahap awal compiler, masing-masing dengan model mesinnya sendiri.</figcaption>
+  </figure>
+  <figure class="fig">
+    <div class="wrap"><svg viewBox="0 0 640 150" role="img" aria-label="DFA pengenal nama variabel: q0 ke q1 dengan huruf, q1 berulang dengan huruf atau angka">
+      <path class="ln" d="M30 85H98"/>
+      <circle class="bx" cx="130" cy="85" r="30"/><text x="130" y="85">q0</text>
+      <path class="ln" d="M162 85H286"/><text class="sm" x="224" y="70">huruf</text>
+      <circle class="mk" cx="320" cy="85" r="30"/>
+      <circle cx="320" cy="85" r="36" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>
+      <text class="dk" x="320" y="85">q1</text>
+      <path class="ln" d="M302 52C292 20 348 20 338 50"/>
+      <text class="sm" x="320" y="10">huruf atau angka</text>
+      <text class="l" x="440" y="62">x1  : diterima</text>
+      <text class="l" x="440" y="90">1x  : ditolak</text>
+      <text class="sm" x="320" y="136">Mengenali nama variabel: diawali huruf, lalu huruf atau angka.</text>
+    </svg></div>
+    <figcaption>Contoh DFA kecil yang dipakai lexer. Lingkaran ganda menandai state penerima.</figcaption>
+  </figure>
   <p>Cara berpikir yang sama dipakai untuk memvalidasi format data seperti XML dan JSON, membuat parser protokol jaringan, dan menganalisis program untuk mencari celah keamanan.<sup><a href="#r1">[1]</a></sup></p>
 
-  <h2>2. Ekspresi reguler dan pencarian teks</h2>
+  <h2><span class="no">2</span>Ekspresi reguler dan pencarian teks</h2>
   <p>Saat kamu mengetik pola di editor teks atau memakai <code>grep</code>, ekspresi reguler diubah menjadi NFA (misalnya lewat konstruksi Thompson), lalu NFA itu disimulasikan terhadap teks. Teks dibaca maju tanpa perlu mundur.<sup><a href="#r4">[4]</a></sup></p>
-  <p>Mengapa tidak langsung memakai DFA yang lebih sederhana? Karena DFA dari satu ekspresi reguler bisa memiliki jumlah state yang membengkak secara eksponensial, sehingga simulasi NFA dipilih sebagai jalan tengah.<sup><a href="#r4">[4]</a></sup> Satu catatan penting: ekspresi reguler tidak bisa mengenali struktur bersarang seperti tanda kurung seimbang. Untuk itu dibutuhkan pushdown automata.<sup><a href="#r8">[8]</a></sup></p>
+  <p>Mengapa tidak langsung memakai DFA yang lebih sederhana? Karena DFA dari satu ekspresi reguler bisa memiliki jumlah state yang membengkak secara eksponensial, sehingga simulasi NFA dipilih sebagai jalan tengah.<sup><a href="#r4">[4]</a></sup></p>
+  <p class="callout">Batas ekspresi reguler: ia tidak bisa mengenali struktur bersarang seperti tanda kurung seimbang. Untuk itu dibutuhkan pushdown automata, mesin yang punya tumpukan.<sup><a href="#r8">[8]</a></sup></p>
 
-  <h2>3. Keamanan jaringan</h2>
+  <h2><span class="no">3</span>Keamanan jaringan</h2>
   <p>Sistem pendeteksi intrusi memeriksa isi paket data dan mencocokkannya dengan signature serangan, teknik yang disebut deep packet inspection. Snort, salah satu sistem yang paling dikenal, menulis sekitar separuh aturannya dalam bentuk ekspresi reguler.<sup><a href="#r5">[5]</a></sup></p>
+  <figure class="fig">
+    <div class="wrap"><svg viewBox="0 0 640 150" role="img" aria-label="Tiga paket masuk ke automata signature, keluar sebagai lolos atau blokir">
+      <rect class="bx" x="10" y="15" width="130" height="30" rx="6"/><text x="75" y="30">GET /index</text>
+      <rect class="bx" x="10" y="60" width="130" height="30" rx="6" style="stroke:#D6453D;stroke-width:2.5"/><text x="75" y="75">' OR 1=1 --</text>
+      <rect class="bx" x="10" y="105" width="130" height="30" rx="6"/><text x="75" y="120">halo dunia</text>
+      <path class="ln" d="M142 75H226"/>
+      <rect class="ac" x="230" y="35" width="170" height="80" rx="10"/>
+      <text class="inv" x="315" y="62">Automata signature</text><text class="sm inv" x="315" y="86">banyak pola sekaligus</text>
+      <path class="ln" d="M402 65L466 42"/>
+      <path class="rd" d="M402 85L466 108"/>
+      <rect class="mk" x="470" y="22" width="140" height="34" rx="17"/><text class="dk" x="540" y="39">lolos</text>
+      <rect class="bad" x="470" y="94" width="140" height="34" rx="17"/><text class="wh" x="540" y="111">blokir</text>
+    </svg></div>
+    <figcaption>Setiap paket dibaca satu kali oleh automata yang memuat seluruh signature.</figcaption>
+  </figure>
   <p>Agar cukup cepat untuk lalu lintas jaringan, signature direpresentasikan sebagai automata. DFA hanya punya satu state aktif pada satu waktu sehingga sangat cepat, tetapi sering memakan banyak memori.<sup><a href="#r12">[12]</a></sup> Algoritma Aho-Corasick, yang pada dasarnya sebuah DFA, dipakai untuk mencocokkan banyak string sekaligus dalam satu kali baca.<sup><a href="#r6">[6]</a></sup></p>
 
-  <h2>4. Verifikasi perangkat keras dan lunak</h2>
+  <h2><span class="no">4</span>Verifikasi perangkat keras dan lunak</h2>
   <p>Dalam model checking, sebuah sistem dimodelkan sebagai mesin dengan jumlah state berhingga, dan sifat yang diinginkan ditulis dalam logika temporal. Algoritma lalu menelusuri state-state itu untuk memastikan sifat tersebut selalu terpenuhi.<sup><a href="#r7">[7]</a></sup> Kalau ada yang dilanggar, hasilnya berupa contoh penyangkal, yaitu urutan kejadian yang menuju kesalahan.<sup><a href="#r8">[8]</a></sup></p>
+  <figure class="fig">
+    <div class="wrap"><svg viewBox="0 0 640 200" role="img" aria-label="Graf state: dari Awal ke A kritis lalu ke state terlarang A dan B kritis, ditandai merah sebagai contoh penyangkal">
+      <circle class="bx" cx="70" cy="100" r="34"/><text x="70" y="100">Awal</text>
+      <circle class="bx" cx="260" cy="45" r="32"/><text x="260" y="45">A kritis</text>
+      <circle class="bx" cx="260" cy="155" r="32"/><text x="260" y="155">B kritis</text>
+      <ellipse class="bad" cx="520" cy="100" rx="95" ry="42"/>
+      <text class="wh" x="520" y="92">A dan B kritis</text><text class="sm wh" x="520" y="113">melanggar sifat</text>
+      <path class="rd" d="M98 82L229 52"/>
+      <path class="rd" d="M292 52L430 88"/>
+      <path class="ln" d="M98 118L229 148"/>
+      <path class="ln" d="M292 148L430 112"/>
+      <text class="sm rt" x="330" y="30">contoh penyangkal</text>
+    </svg></div>
+    <figcaption>Model checking menelusuri semua jalur. Jalur merah menunjukkan urutan kejadian yang melanggar aturan "dua proses tidak boleh bersamaan di area kritis".</figcaption>
+  </figure>
   <p>Teknik ini dipakai untuk memverifikasi sirkuit VLSI, protokol komunikasi, device driver, sistem embedded real-time, dan algoritma keamanan.<sup><a href="#r7">[7]</a></sup> Keterbatasannya terkait teori yang sama: program pada umumnya tidak berhingga (struktur bersarang butuh state tanpa batas), sehingga modelnya harus disederhanakan lebih dulu.<sup><a href="#r8">[8]</a></sup></p>
 
-  <h2>5. Pemrosesan bahasa alami</h2>
+  <h2><span class="no">5</span>Pemrosesan bahasa alami</h2>
   <p>Finite-state transducer adalah automata yang membaca satu rangkaian simbol lalu menghasilkan rangkaian lain.<sup><a href="#r10">[10]</a></sup> Dalam pemrosesan bahasa, ia dipakai untuk analisis morfologi, yaitu mengurai bentuk kata menjadi bentuk dasar dan ciri-cirinya, serta sebaliknya membangkitkan bentuk kata berimbuhan.<sup><a href="#r9">[9]</a><a href="#r10">[10]</a></sup></p>
-  <p>Sebagai ilustrasi (contoh saya sendiri, bukan dari sumber): kata “membacakan” bisa diurai menjadi bentuk dasar <em>baca</em> dengan awalan <em>me-</em> dan akhiran <em>-kan</em>.</p>
+  <figure class="fig">
+    <div class="wrap"><svg viewBox="0 0 640 130" role="img" aria-label="Kata membacakan masuk ke transducer, keluar sebagai baca, me-, dan -kan">
+      <rect class="bx" x="10" y="40" width="150" height="50" rx="8"/><text x="85" y="65">membacakan</text>
+      <path class="ln" d="M162 65H206"/>
+      <rect class="ac" x="210" y="30" width="180" height="70" rx="8"/>
+      <text class="inv" x="300" y="55">Finite-state</text><text class="inv" x="300" y="77">transducer</text>
+      <path class="ln" d="M392 65H426"/>
+      <rect class="mk" x="430" y="47" width="62" height="36" rx="8"/><text class="dk" x="461" y="65">baca</text>
+      <rect class="mk" x="498" y="47" width="56" height="36" rx="8"/><text class="dk" x="526" y="65">me-</text>
+      <rect class="mk" x="560" y="47" width="58" height="36" rx="8"/><text class="dk" x="589" y="65">-kan</text>
+    </svg></div>
+    <figcaption>Ilustrasi saya sendiri (bukan dari sumber): kata "membacakan" diurai menjadi bentuk dasar dan imbuhannya.</figcaption>
+  </figure>
 
-  <h2>6. Pemanfaatan lain</h2>
+  <h2><span class="no">6</span>Pemanfaatan lain</h2>
   <p>Teori ini juga muncul dalam pemrosesan bahasa deskripsi perangkat keras untuk desain sirkuit digital dan dalam pencocokan pola pada urutan genom di bioinformatika.<sup><a href="#r1">[1]</a></sup> Automata seluler seperti Game of Life menunjukkan bagaimana aturan yang sangat sederhana dapat menghasilkan pola yang rumit.<sup><a href="#r11">[11]</a></sup></p>
 
   <h2>Penutup</h2>
-  <p>Benang merahnya sama: bahasa formal menggambarkan pola yang boleh muncul, dan automata adalah mesin yang memeriksa atau menghasilkannya. Semakin kuat bahasanya, semakin kuat pula mesin yang dibutuhkan, dan semakin mahal biayanya.</p>
+  <p class="callout">Benang merahnya sama: bahasa formal menggambarkan pola yang boleh muncul, dan automata adalah mesin yang memeriksa atau menghasilkannya. Semakin kuat bahasanya, semakin kuat pula mesin yang dibutuhkan, dan semakin mahal biayanya.</p>
 
   <h2>Referensi</h2>
   <ol class="refs">
