@@ -131,3 +131,53 @@ footer{border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font
 .post table{border-collapse:collapse;width:100%;margin:0 0 24px;font-size:1rem}
 .post th,.post td{border:1px solid var(--line);padding:8px 12px;text-align:left}
 .post blockquote{margin:0 0 18px;padding-left:16px;border-left:4px solid var(--mark);color:var(--muted)}
+
+/* ===== Simulasi Pushdown Automata ===== */
+#pda-sim{
+  --err:#B3261E; --hl:#FFF1B8; --cell:#D9ECE6; --celltop:#B5DDD0;
+  margin:32px 0;padding:24px;border:1px solid var(--line);border-radius:8px;font-size:1rem;line-height:1.5
+}
+@media (prefers-color-scheme:dark){
+  #pda-sim{--err:#FF8A80;--hl:#3D3514;--cell:#1C3A33;--celltop:#245246}
+}
+#pda-sim h3{font:800 1.4rem/1.2 var(--head);letter-spacing:-.015em;margin:0 0 16px}
+#pda-sim h4{font:500 1rem var(--head);color:var(--muted);margin:0 0 8px}
+#pda-sim p{margin:0 0 14px}
+
+#pda-sim table{border-collapse:collapse;width:100%;margin:0 0 12px;font-size:.95rem}
+#pda-sim th,#pda-sim td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+#pda-sim th{background:var(--row);font:500 .95rem var(--head)}
+#pda-sim .delta td:nth-child(2),
+#pda-sim .tracebox table{font-family:ui-monospace,Consolas,monospace}
+
+/* Baris transisi yang sedang dipakai */
+#pda-sim .delta tr.active td{background:var(--hl);color:var(--ink);font-weight:700}
+#pda-sim .delta tr.active td:first-child{box-shadow:inset 6px 0 0 var(--mark)}
+/* Konfigurasi terakhir di jejak */
+#pda-sim .tracebox tr.last td{background:var(--row)}
+
+/* Masukan dan tombol, mengikuti gaya tombol filter */
+#pda-sim input{font:1rem ui-monospace,Consolas,monospace;padding:7px 12px;margin-top:6px;width:220px;max-width:100%;border:1.5px solid var(--line);border-radius:6px;background:transparent;color:var(--ink)}
+#pda-sim input:focus{border-color:var(--accent);outline:none}
+#pda-sim button{font:500 .95rem var(--head);padding:7px 16px;margin:4px 6px 4px 0;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+#pda-sim button:hover{background:var(--row)}
+#pda-sim #pda-run{background:var(--ink);color:var(--paper)}
+
+/* Area stack dan jejak konfigurasi */
+#pda-sim .main{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px}
+#pda-sim .stackbox{width:160px}
+#pda-sim .tracebox{flex:1;min-width:280px;overflow-x:auto}
+#pda-stack{border:2px solid var(--ink);border-top:none;border-radius:0 0 6px 6px;min-height:44px;padding:6px;display:flex;flex-direction:column;gap:4px}
+#pda-sim .cell{border:1px solid var(--accent);background:var(--cell);color:var(--ink);text-align:center;padding:6px;font:1rem ui-monospace,Consolas,monospace;border-radius:4px}
+#pda-sim .cell.top{background:var(--celltop);font-weight:700}
+#pda-sim .state{margin-top:10px;font-family:ui-monospace,Consolas,monospace}
+
+/* Pesan hasil */
+#pda-msg{margin-top:16px}
+#pda-sim .ok{color:var(--accent);font-weight:600}
+#pda-sim .err{color:var(--err);font-weight:600}
+
+@media (max-width:860px){
+  #pda-sim{padding:16px}
+  #pda-sim .stackbox{width:100%}
+}

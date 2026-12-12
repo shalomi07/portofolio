@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turing Machine – Blog Nama Lengkap</title>
+<meta name="description" content="Ringkasan tulisan, ganti dengan milikmu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<article class="post">
+  <a class="back" href="../index.html#blog">Back to Home</a>
+
+  <h1>Context-Free Language (CFL)</h1>
+  <p class="meta"><time datetime="2026-12-08">8 Desember 2026</time>, Shalomi A. E. Peter</p>
+
+  <h2>Apa itu CFL?</h2>
+  <p>Context-Free Language (CFL) merupakan bahasa yang dihasilkan dari Context-Free Grammar (CFG), yang didefinisikan sebagai 4-tupel G = (V, Σ, R, S). V adalah himpunan variabel (nonterminal), Σ adalah himpunan simbol terminal, R adalah himpunan aturan produksi, dan S adalah simbol awal.</p>
+  <p>Dalam Hierarki Chomsky, CFL berada pada Tipe 2, lebih ekspresif dibandingkan dengan bahasa reguler (Tipe 3), tetapi lebih terbatas daripada bahasa context-sensitive (Tipe 1). Mesin yang dipakai untuk bahasa ini adalah Pushdown Automata (PDA), yaitu automata berhingga yang dilengkapi sebuah stack.</p>
+
+  <h2>Mengapa CFL penting?</h2>
+  <p>Bahasa reguler tidak mampu menangani kasus yang memerlukan memori atau struktur bersarang (nesting) dengan kedalaman tak terbatas, seperti menentukan suatu input palindrom atau tidak. Dengan struktur data stack yang dimiliki PDA, CFL mampu melakukan ini. Di sisi lain, masalah keanggotaan dapat diputuskan dalam waktu polinomial O(n³).</p>
+  
+  <h2>Bagaimana cara kerja CFL?</h2>
+  <ol>
+    <li>Mendefinisikan Grammar</li>
+    <p>Tulis aturan produksi yang menggambarkan bahasa. Contoh untuk ekspresi aritmetika sederhana:</p>
+    <p>E → E + T | T</p>
+    <p>T → T * F | F</p>
+    <p>F → ( E ) | id</p>
+    <li>Memeriksa dan Menghilangkan Ambiguitas</li>
+    <p>Jika memakai CYK, ubah ke Chomsky Normal Form. Jika memakai parser LL (top-down), hilangkan rekursi kiri. Jika memakai LR (bottom-up), grammar biasanya bisa dipakai apa adanya. Langkah ini bergantung pada pilihan di langkah 4.</p>
+    <li>Menyesuaikan Bentuk Grammar dengan Parser yang Digunakan</li>
+    <p>Parser membaca untai masukan, misalnya id + id * id, lalu menelusuri aturan produksi untuk mencari derivasinya. Secara konsep, inilah kerja PDA: stack menyimpan simbol yang belum selesai dicocokkan.</p>
+    <li>Melakukan Parsing Terhadap Masukan</li>
+    <p>Jika derivasi ditemukan, untai diterima dan parse tree terbentuk untuk diproses tahap berikutnya (misalnya analisis semantik). Jika tidak, parser melaporkan syntax error.</p>   
+  </ol>
+
+  <h2>Mesin Logic: Pushdown Automata (PDA)</h2>
+    <p>PDA adalah finite automata yang ditambah satu stack sebagai memori. Secara formal, PDA adalah 7-tupel:</p>
+    <p>M = (Q, Σ, Γ, δ, q₀, Z₀, F)</p>
+    <p>Keterangan</p>
+    <p>Q: himpunan state</p>
+    <p>Σ: alfabet masukan</p>
+    <p>Γ: alfabet stack</p>
+    <p>δ: fungsi transisi (Q × (Σ ∪ {ε}) × Γ → P(Q × Γ*))</p>
+    <p>q₀: state awal</p>
+    <p>Z₀: simbol awal stack</p>
+    <p>F: himpunan state akhir</p>
+
+<div id="pda-sim">
+  <h3>Simulasi Pushdown Automata untuk L = {a<sup>n</sup>b<sup>n</sup> | n &ge; 0}</h3>
+
+  <table class="delta">
+    <thead><tr><th>No</th><th>Transisi</th><th>Makna</th></tr></thead>
+    <tbody>
+      <tr id="pda-r1"><td>1</td><td>&delta;(q<sub>0</sub>, a, Z<sub>0</sub>) = (q<sub>0</sub>, AZ<sub>0</sub>)</td><td>a pertama, push A</td></tr>
+      <tr id="pda-r2"><td>2</td><td>&delta;(q<sub>0</sub>, a, A) = (q<sub>0</sub>, AA)</td><td>a berikutnya, push A</td></tr>
+      <tr id="pda-r3"><td>3</td><td>&delta;(q<sub>0</sub>, b, A) = (q<sub>1</sub>, &epsilon;)</td><td>b pertama, pop A, pindah ke fase b</td></tr>
+      <tr id="pda-r4"><td>4</td><td>&delta;(q<sub>1</sub>, b, A) = (q<sub>1</sub>, &epsilon;)</td><td>b berikutnya, pop A</td></tr>
+      <tr id="pda-r5"><td>5</td><td>&delta;(q<sub>1</sub>, &epsilon;, Z<sub>0</sub>) = (q<sub>2</sub>, Z<sub>0</sub>)</td><td>stack kembali ke Z<sub>0</sub>, terima</td></tr>
+      <tr id="pda-r6"><td>6</td><td>&delta;(q<sub>0</sub>, &epsilon;, Z<sub>0</sub>) = (q<sub>2</sub>, Z<sub>0</sub>)</td><td>untuk n = 0 (untai kosong)</td></tr>
+    </tbody>
+  </table>
+  <p>State awal q<sub>0</sub>, simbol dasar stack Z<sub>0</sub>, state penerima F = {q<sub>2</sub>}</p>
+
+  <p>Masukan (hanya simbol a dan b, boleh dikosongkan):<br>
+    <input id="pda-in" value="aabb">
+  </p>
+  <button id="pda-run">Jalankan semua</button>
+  <button id="pda-step">Langkah berikutnya</button>
+  <button id="pda-reset">Reset</button>
+
+  <div class="main">
+    <div class="stackbox">
+      <h4>Stack</h4>
+      <div id="pda-stack"></div>
+      <div class="state" id="pda-state"></div>
+    </div>
+    <div class="tracebox">
+      <h4>Jejak konfigurasi</h4>
+      <table>
+        <thead><tr><th>No</th><th>(state, sisa masukan, stack)</th><th>Transisi dipakai</th></tr></thead>
+        <tbody id="pda-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="pda-msg"></div>
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>
